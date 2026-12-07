@@ -1,3 +1,4 @@
+# Prioritäten: hoch, mittel, niedrig
 1. [hoch] Übungsblatt abgeben
 2. [mittel] Einkaufen gehen
 3. [niedrig] Git lernen
