@@ -1,0 +1,3 @@
+1. Einkaufen gehen
+2. Übungsblatt abgeben
+3. Git lernen
