@@ -87,3 +87,25 @@ Git ersetzt den Inhalt des Working Directory durch den Stand des Ziel-Branches. 
 
 Der Branch main bleibt stabil und lauffähig. Features können isoliert entwickelt, getestet und reviewt werden. Unfertige Arbeit stört andere nicht, und ein missglücktes Feature kann einfach verworfen werden.
 
+
+
+**## Szenario 5**
+
+
+
+1. **Was passiert bei einem Merge?**
+
+Git führt die Änderungen zweier Branches zusammen. Dabei wird entweder nur der Branch-Zeiger vorgerückt (Fast-Forward) oder ein neuer Merge-Commit mit zwei Eltern-Commits erzeugt. Bei widersprüchlichen Änderungen an derselben Stelle entsteht ein Merge-Konflikt.
+
+
+
+2\. **Was versteht man unter einem Fast-Forward-Merge?**
+
+Hat der Ziel-Branch (main) seit der Abzweigung keine neuen Commits erhalten, setzt Git den Zeiger von main einfach auf den letzten Commit des Feature-Branches. Es entsteht kein Merge-Commit, und die Historie bleibt linear. In diesem Repository war kein Fast-Forward möglich, da main durch einen weiteren Commit vorangeschritten war. Deshalb wurde ein Merge-Commit erzeugt.
+
+
+
+3\. **Warum kann ein Branch nach einem erfolgreichen Merge gelöscht werden?**
+
+Ein Branch ist nur ein Zeiger auf einen Commit. Nach dem Merge sind alle seine Commits über main erreichbar, es geht also keine Historie verloren. Nur der nicht mehr benötigte Zeiger wird entfernt.
+
