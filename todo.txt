@@ -1,5 +1,6 @@
-1. Einkaufen gehen
-2. Übungsblatt abgeben
-3. Git lernen
-4. Vorlesung nacharbeiten
-5. Sport machen
+# Prioritäten: hoch, mittel, niedrig
+1. [hoch] Übungsblatt abgeben
+2. [mittel] Einkaufen gehen
+3. [niedrig] Git lernen
+4. [mittel] Vorlesung nacharbeiten
+5. [niedrig] Sport machen
