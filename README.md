@@ -120,8 +120,16 @@ Git fügt Konfliktmarker direkt in die Datei ein: `<<<<<<< HEAD` (aktueller Bran
 Man bearbeitet die Datei manuell, wählt oder kombiniert die gewünschte Version, entfernt alle Konfliktmarker und schließt den Merge mit `git commit` ab.
  
  ### Szenario 7: Einen Fehler in der Versionsgeschichte korrigieren
-* **Wie funktioniert `git revert`?** `git revert` erstellt einen neuen Commit, der genau die gegenteiligen Änderungen eines früheren Commits anwendet und diesen dadurch sicher rückgängig macht.
+ 
+1\. **Wie funktioniert `git revert`?** `git revert` erstellt einen neuen Commit, der genau die gegenteiligen Änderungen eines früheren Commits anwendet und diesen dadurch sicher rückgängig macht.
 
-* **Warum wird beim Revert ein neuer Commit erzeugt?** Damit die bestehende Versionsgeschichte vollständig und unverändert bleibt. Das ist besonders wichtig, wenn Commits bereits im Team geteilt wurden.
+2\. **Warum wird beim Revert ein neuer Commit erzeugt?** Damit die bestehende Versionsgeschichte vollständig und unverändert bleibt. Das ist besonders wichtig, wenn Commits bereits im Team geteilt wurden.
 
-* **Was ist der Unterschied zwischen `git revert` und `git reset`?** `git revert` macht Änderungen über einen neuen Gegen-Commit rückgängig und behält die Historie bei. `git reset` setzt den Branch-Zeiger zurück und entfernt Commits (und mit `--hard` auch Dateiänderungen) aus der Historie.
+3\. **Was ist der Unterschied zwischen `git revert` und `git reset`?** `git revert` macht Änderungen über einen neuen Gegen-Commit rückgängig und behält die Historie bei. `git reset` setzt den Branch-Zeiger zurück und entfernt Commits (und mit `--hard` auch Dateiänderungen) aus der Historie.
+
+### Szenario 8: Änderungen vorübergehend sichern (Stashing)
+1\. **Wozu dient `git stash`?** `git stash` legt aktuelle, noch nicht committete Änderungen temporär auf einem Zwischenspeicher-Stapel ab und setzt das Arbeitsverzeichnis auf den letzten Commit zurück.
+
+2\. **Wann ist Stashing sinnvoll?** Wenn man mitten in einer unfertigen Aufgabe kurz auf einen anderen Branch wechseln muss, aber noch keinen unvollständigen Commit erstellen möchte.
+
+3\. **Was ist der Unterschied zwischen `git stash apply` und `git stash pop`?** Beide stellen die gespeicherten Änderungen wieder her. `git stash apply` behält den Eintrag danach in der Stash-Liste, während `git stash pop` ihn direkt aus der Liste entfernt.
