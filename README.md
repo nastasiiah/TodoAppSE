@@ -109,3 +109,13 @@ Hat der Ziel-Branch (main) seit der Abzweigung keine neuen Commits erhalten, set
 
 Ein Branch ist nur ein Zeiger auf einen Commit. Nach dem Merge sind alle seine Commits über main erreichbar, es geht also keine Historie verloren. Nur der nicht mehr benötigte Zeiger wird entfernt.
 
+### Szenario 6: Einen Merge-Konflikt lösen
+1\. **Wann entsteht ein Merge-Konflikt?** 
+Wenn zwei Branches dieselbe Stelle derselben Datei unterschiedlich geändert haben und Git nicht automatisch entscheiden kann, welche Version gelten soll.
+
+2\.  **Wie kennzeichnet Git widersprüchliche Änderungen?** 
+Git fügt Konfliktmarker direkt in die Datei ein: `<<<<<<< HEAD` (aktueller Branch), `=======` (Trennlinie) und `>>>>>>> branch-name` (einzubindender Branch).
+
+3\. **Wie kann ein Merge-Konflikt aufgelöst werden?** 
+Man bearbeitet die Datei manuell, wählt oder kombiniert die gewünschte Version, entfernt alle Konfliktmarker und schließt den Merge mit `git commit` ab.
+ 
