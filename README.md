@@ -110,6 +110,7 @@ Hat der Ziel-Branch (main) seit der Abzweigung keine neuen Commits erhalten, set
 Ein Branch ist nur ein Zeiger auf einen Commit. Nach dem Merge sind alle seine Commits über main erreichbar, es geht also keine Historie verloren. Nur der nicht mehr benötigte Zeiger wird entfernt.
 
 ### Szenario 6: Einen Merge-Konflikt lösen
+
 1\. **Wann entsteht ein Merge-Konflikt?** 
 Wenn zwei Branches dieselbe Stelle derselben Datei unterschiedlich geändert haben und Git nicht automatisch entscheiden kann, welche Version gelten soll.
 
@@ -128,8 +129,17 @@ Man bearbeitet die Datei manuell, wählt oder kombiniert die gewünschte Version
 3\. **Was ist der Unterschied zwischen `git revert` und `git reset`?** `git revert` macht Änderungen über einen neuen Gegen-Commit rückgängig und behält die Historie bei. `git reset` setzt den Branch-Zeiger zurück und entfernt Commits (und mit `--hard` auch Dateiänderungen) aus der Historie.
 
 ### Szenario 8: Änderungen vorübergehend sichern (Stashing)
+
 1\. **Wozu dient `git stash`?** `git stash` legt aktuelle, noch nicht committete Änderungen temporär auf einem Zwischenspeicher-Stapel ab und setzt das Arbeitsverzeichnis auf den letzten Commit zurück.
 
 2\. **Wann ist Stashing sinnvoll?** Wenn man mitten in einer unfertigen Aufgabe kurz auf einen anderen Branch wechseln muss, aber noch keinen unvollständigen Commit erstellen möchte.
 
 3\. **Was ist der Unterschied zwischen `git stash apply` und `git stash pop`?** Beide stellen die gespeicherten Änderungen wieder her. `git stash apply` behält den Eintrag danach in der Stash-Liste, während `git stash pop` ihn direkt aus der Liste entfernt.
+
+### Szenario 9: Mit einem Remote-Repository arbeiten
+
+1\. **Was ist der Unterschied zwischen einem lokalen und einem Remote-Repository?** Ein lokales Repository liegt auf dem eigenen Computer und erlaubt Offline-Arbeit. Ein Remote-Repository liegt auf einem Server (z. B. GitHub) und dient als zentraler Austausch- und Sicherungspunkt.
+
+2\. **Worin unterscheiden sich `git fetch` und `git pull`?** `git fetch` lädt nur die neuesten Änderungen vom Server herunter, ohne lokale Dateien zu verändern. `git pull` führt zuerst `git fetch` aus und integriert die Änderungen direkt per Merge in den aktuellen Branch.
+
+3\. **Was passiert bei `git push`?** Lokale Commits werden auf das Remote-Repository hochgeladen, sodass der Server und andere Teammitglieder den aktuellen Stand erhalten.
