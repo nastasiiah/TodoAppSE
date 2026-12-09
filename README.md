@@ -119,3 +119,9 @@ Git fügt Konfliktmarker direkt in die Datei ein: `<<<<<<< HEAD` (aktueller Bran
 3\. **Wie kann ein Merge-Konflikt aufgelöst werden?** 
 Man bearbeitet die Datei manuell, wählt oder kombiniert die gewünschte Version, entfernt alle Konfliktmarker und schließt den Merge mit `git commit` ab.
  
+ ### Szenario 7: Einen Fehler in der Versionsgeschichte korrigieren
+* **Wie funktioniert `git revert`?** `git revert` erstellt einen neuen Commit, der genau die gegenteiligen Änderungen eines früheren Commits anwendet und diesen dadurch sicher rückgängig macht.
+
+* **Warum wird beim Revert ein neuer Commit erzeugt?** Damit die bestehende Versionsgeschichte vollständig und unverändert bleibt. Das ist besonders wichtig, wenn Commits bereits im Team geteilt wurden.
+
+* **Was ist der Unterschied zwischen `git revert` und `git reset`?** `git revert` macht Änderungen über einen neuen Gegen-Commit rückgängig und behält die Historie bei. `git reset` setzt den Branch-Zeiger zurück und entfernt Commits (und mit `--hard` auch Dateiänderungen) aus der Historie.
