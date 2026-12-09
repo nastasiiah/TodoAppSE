@@ -1,4 +1,4 @@
-# TodoApp
+# TodoApp - layout version 
 
 Eine einfache Aufgabenverwaltung, entwickelt im Rahmen der Übung Software Engineering.
 
