@@ -6,3 +6,4 @@
 5. [niedrig] Sport machen
 6. buy presents 
 7. water plants - Aufgabe direkt auf GitHub erstellt
+8. e-mail chack - Lokale Aenderung nach Pull
