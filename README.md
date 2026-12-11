@@ -143,3 +143,14 @@ Man bearbeitet die Datei manuell, wählt oder kombiniert die gewünschte Version
 2\. **Worin unterscheiden sich `git fetch` und `git pull`?** `git fetch` lädt nur die neuesten Änderungen vom Server herunter, ohne lokale Dateien zu verändern. `git pull` führt zuerst `git fetch` aus und integriert die Änderungen direkt per Merge in den aktuellen Branch.
 
 3\. **Was passiert bei `git push`?** Lokale Commits werden auf das Remote-Repository hochgeladen, sodass der Server und andere Teammitglieder den aktuellen Stand erhalten.
+
+### Szenario 10: Zusammenarbeit im Team (Pull- bzw. Merge-Requests)
+
+1\. Wie können mehrere Entwickler gleichzeitig an einem Projekt arbeiten?**
+Jeder Entwickler arbeitet lokal in einem eigenen Branch an seiner Funktion und überträgt ihn mit `git push` auf das gemeinsame Remote-Repository. Mit `git fetch` bzw. `git pull` holt man die Änderungen der anderen. Anschließend werden die Branches in main zusammengeführt.
+
+2\. Welche Aufgabe haben Pull Requests bzw. Merge Requests?**
+Ein Pull Request ist eine Anfrage, einen Branch in einen anderen (meist main) zu übernehmen. Er ermöglicht Code-Review, Diskussion und Freigabe vor dem Merge und dokumentiert, welche Änderungen aus welchem Grund übernommen wurden.
+
+3\. Warum sollte der Hauptbranch möglichst stabil bleiben?**
+main ist die Grundlage für Releases und der Ausgangspunkt aller neuen Branches. Ein fehlerhafter main beeinträchtigt die Arbeit aller Entwickler. Deshalb gelangen Änderungen erst nach Review und Tests über Pull Requests in main.
